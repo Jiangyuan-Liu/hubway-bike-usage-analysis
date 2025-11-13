@@ -1,0 +1,7 @@
+# Ignore OS files
+.DS_Store
+**/.DS_Store
+
+# Ignore R session files
+.Rhistory
+**/.Rhistory

@@ -1,0 +1,54 @@
+---
+title: "R Markdown Exercise"
+author: "Jiangyuan Liu"
+date: "3/12/2018"
+output: html_document
+runtime: shiny
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+### My City In Time And Space: A Study of the Behaviour of Hubway Bike Usage in Metro-Boston (Please open this RMD file in browser to see my embedded heatmap from the poster of project 2)
+
+
+Here I convert the heatmap on my poster to this interactive bar chart in order to study how to appropriately **schedule trips**.
+
+```{r, echo = FALSE}
+library(shiny)
+library(datasets)
+library(ggplot2)
+data <- readRDS("data.rds")
+
+
+
+    mainPanel(
+      tabsetPanel(
+        # using iframe along with tags() within tab to display pdf with scroll, height and width could be adjusted
+        tabPanel("Reference: heatmap", 
+                 tags$iframe(style="height:400px; width:100%; scrolling=yes", 
+                  src="https://www.dropbox.com/s/wkwqvdr1lwp8qnx/project2_heatmap.pdf?raw=1"))
+      )
+)
+    
+    
+sliderInput("hours", "Hours: 0 to 23", min = 0, max = 23, value = 8)
+
+
+renderPlot({
+  index <- input$hours + 1
+  df <- data[[index]]
+ggplot(df, aes(
+  reorder(station,-value),
+  value,
+  label = station,
+  hjust = hjust
+)) + geom_text(aes(y = 0,
+                   colour = colour), size = 3) + geom_bar(stat = "identity",
+                                                aes(fill = colour)) + coord_flip() + labs(y = "Net accumulation of bikes", x = paste0("Hour: ",input$hours)) +
+  scale_x_discrete(breaks = NULL) + theme_bw() + theme(legend.position =
+                                                         "none", text = element_text(size=20))
+},height = 1000, width = 800)
+
+```
