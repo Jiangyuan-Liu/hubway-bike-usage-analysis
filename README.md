@@ -8,7 +8,7 @@
 
 ## Final Poster
 
-![](hubway_2011_07_through_2013_11hubway_2011_07_through_2013_11/Final_poster/project2_poster_Jiangyuan_Liu-1.png)
+![](hubway_2011_07_through_2013_11/Final_poster/project2_poster_Jiangyuan_Liu-1.png)
 
 ---
 
